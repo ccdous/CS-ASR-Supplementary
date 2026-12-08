@@ -4,8 +4,10 @@
 
 This page provides supplementary analysis and validation of the proposed recalibration mechanism.
 
-- [Recalibration with Two-Layer MLP Routers](#2-recalibration-with-two-layer-mlp-routers)
-- [Analysis of Gradient-Decoupled Recalibration](#1-analysis-of-gradient-decoupled-recalibration)
+**Test sets:** EN = LibriSpeech test-clean; ZH = ASRU-Man; CS = ASRU-CS.
+
+- [Recalibration with Two-Layer MLP Routers](#1-recalibration-with-two-layer-mlp-routers)
+- [Analysis of Gradient-Decoupled Recalibration](#2-analysis-of-gradient-decoupled-recalibration)
 
 ---
 
@@ -16,7 +18,7 @@ This page provides supplementary analysis and validation of the proposed recalib
 To investigate whether the effectiveness of recalibration depends on the router architecture, we replace the linear language-group routers with two-layer MLPs.
 
 <p align="center">
-  <img src="./router_architecture.png" width="400" alt="Comparison of router architectures">
+  <img src="./router_architecture.png" width="500" alt="Comparison of router architectures">
 </p>
 
 <p align="center">
@@ -69,8 +71,6 @@ To better understand the benefits of gradient decoupling and the different gains
 |:---|---:|---:|---:|
 | Coupled Recalibration | 4.51 | 2.56 | 8.88 |
 | Gradient-Decoupled Recalibration | **4.43** | **2.36** | **8.83** |
-
-**Test sets:** EN = LibriSpeech test-clean; ZH = ASRU-Man; CS = ASRU-CS.
 
 This analysis is based on existing decoding results, without additional training or changes to the model architecture.
 
@@ -128,4 +128,6 @@ Gradient decoupling reduces Mandarin errors by 148, while English errors increas
 
 Gradient-decoupled recalibration refines the forward fusion weights while preserving the local gradient paths of the base mixture (Eqs. (8)–(9)).
 
-The results show that gradient decoupling provides additional recognition gains across all three test sets, mainly through fewer substitution errors. On ASRU-CS, the increase in English errors partially offsets the gains in Mandarin recognition, which helps explain the different improvements across test sets.
+The results show that gradient decoupling provides additional recognition gains across all three test sets, mainly through fewer substitution errors.
+
+**On ASRU-CS, the increase in English errors partially offsets the gains in Mandarin recognition, which helps explain the different improvements across test sets.**
