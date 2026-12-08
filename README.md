@@ -1,13 +1,20 @@
 # Supplementary Analysis and Validation
 
-**Layer-wise Soft Language-Group Routing with Recalibration for Code-Switching Speech Recognition**
+**Layer-wise Soft Language-Group Routing with Gradient-Decoupled Recalibration for Improved Code-Switching ASR**
 
 This page provides supplementary analysis and validation of the proposed recalibration mechanism.
 
 **Test sets:** EN = LibriSpeech test-clean; ZH = ASRU-Man; CS = ASRU-CS.
 
-- [Recalibration with Two-Layer MLP Routers](#1-recalibration-with-two-layer-mlp-routers)
-- [Analysis of Gradient-Decoupled Recalibration](#2-analysis-of-gradient-decoupled-recalibration)
+### Key Findings
+
+- **Recalibration remains effective with two-layer MLP routers**, achieving relative error reductions of 2.97%, 11.19%, and 3.15% on EN, ZH, and CS, respectively.
+- **Gradient decoupling provides additional gains on all three test sets**, mainly through fewer substitution errors.
+
+### Contents
+
+1. [Recalibration with Two-Layer MLP Routers](#1-recalibration-with-two-layer-mlp-routers)
+2. [Analysis of Gradient-Decoupled Recalibration](#2-analysis-of-gradient-decoupled-recalibration)
 
 ---
 
@@ -15,7 +22,7 @@ This page provides supplementary analysis and validation of the proposed recalib
 
 ### 1.1 Experimental Setup
 
-To investigate whether the effectiveness of recalibration depends on the router architecture, we replace the linear language-group routers with two-layer MLPs.
+To investigate whether the effectiveness of recalibration depends on the router architecture, we replace the linear language-group routers with two-layer MLPs. We evaluate the MLP routers with and without gradient-decoupled recalibration.
 
 <p align="center">
   <img src="./router_architecture.png" width="500" alt="Comparison of router architectures">
@@ -25,15 +32,15 @@ To investigate whether the effectiveness of recalibration depends on the router 
   <em>Figure 1. Comparison of language-group router architectures.</em>
 </p>
 
-Each of the six Group-MoE layers has an independent router. The remaining model architecture and training hyperparameters are kept unchanged. Both MLP variants are trained from scratch with the same random seed (777).
-
-The MLP routers introduce approximately 0.395M additional parameters.
+Each of the six Group-MoE layers has an independent router. The remaining model architecture and training hyperparameters are kept unchanged. Both MLP variants are trained from scratch with the same random seed. The MLP routers introduce approximately 0.395M additional parameters compared with the linear routers.
 
 ### 1.2 Experimental Results
 
+The linear-router results are taken from Table 2 of the paper, while the MLP-router results are from our supplementary experiments.
+
 **Recognition error rates (%):**
 
-| Group Router | Recalibration | EN WER ↓ | ZH CER ↓ | CS MER ↓ |
+| Group Router | Gradient-Decoupled Recalibration | EN WER ↓ | ZH CER ↓ | CS MER ↓ |
 |:---|:---:|---:|---:|---:|
 | Linear | ✗ | 4.61 | 2.70 | 9.09 |
 | Linear | ✓ | **4.43** | **2.36** | **8.83** |
@@ -47,7 +54,7 @@ The MLP routers introduce approximately 0.395M additional parameters.
 | Linear | 3.90% | 12.59% | 2.86% |
 | Two-layer MLP | **2.97%** | **11.19%** | **3.15%** |
 
-*Note: The MLP results are preliminary. Relative error reductions are calculated from the reported error rates.*
+*Note: Relative error reductions are calculated from the reported error rates.*
 
 Recalibration consistently reduces recognition errors across all three test sets with both router architectures.
 
@@ -57,7 +64,7 @@ A more expressive router and gradient-decoupled recalibration address different 
 
 With two-layer MLP routers, recalibration achieves relative error reductions of 2.97%, 11.19%, and 3.15% on EN, ZH, and CS, respectively. These gains are comparable to those obtained with linear routers.
 
-**These results suggest that the benefits of recalibration are not limited to linear routers and remain evident when using a more expressive router.**
+**These results show that the benefits of recalibration are not limited to linear routers and remain evident with two-layer MLP routers.**
 
 ---
 
@@ -128,6 +135,8 @@ Gradient decoupling reduces Mandarin errors by 148, while English errors increas
 
 Gradient-decoupled recalibration refines the forward fusion weights while preserving the local gradient paths of the base mixture (Eqs. (8)–(9)).
 
-The results show that gradient decoupling provides additional recognition gains across all three test sets, mainly through fewer substitution errors.
+**Gradient decoupling provides additional recognition gains across all three test sets, mainly through fewer substitution errors.**
 
-**On ASRU-CS, the increase in English errors partially offsets the gains in Mandarin recognition, which helps explain the different improvements across test sets.**
+On ASRU-CS, gradient decoupling reduces the total number of errors by 100. Mandarin errors decrease by 148, while English errors increase by 48. This difference helps explain the relatively small overall MER reduction on ASRU-CS.
+
+The underlying optimization factors behind these differences require further investigation.
