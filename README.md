@@ -60,11 +60,11 @@ Recalibration consistently reduces recognition errors across all three test sets
 
 ### 1.3 Findings
 
-A more expressive router and gradient-decoupled recalibration address different aspects of language-group routing. Our recalibration refines the forward fusion weights while preserving the local gradient paths of the base mixture (Eqs. (8)–(9)).
+Increasing the router capacity changes its parameterization, whereas our recalibration refines the forward fusion weights while preserving the local gradient paths of the base mixture (Eqs. (8)–(9)).
 
 With two-layer MLP routers, recalibration achieves relative error reductions of 2.97%, 11.19%, and 3.15% on EN, ZH, and CS, respectively. These gains are comparable to those obtained with linear routers.
 
-**These results show that the benefits of recalibration are not limited to linear routers and remain evident with two-layer MLP routers.**
+**These results demonstrate that recalibration remains effective with both linear and two-layer MLP routers.**
 
 ---
 
@@ -129,14 +129,12 @@ To further understand the relatively small MER reduction on ASRU-CS, we analyze 
 
 *Note: The Other category contains one error in both variants and remains unchanged.*
 
-Gradient decoupling reduces Mandarin errors by 148, while English errors increase by 48 in the code-switching test set. This partial offset helps explain the relatively small overall MER reduction on ASRU-CS.
+Gradient decoupling reduces Mandarin errors by 148, while English errors increase by 48 in the code-switching test set. Consequently, the reduction in Mandarin errors is partially offset by the increase in English errors, yielding a net reduction of 100 errors.
 
 ### 2.4 Findings
 
-Gradient-decoupled recalibration refines the forward fusion weights while preserving the local gradient paths of the base mixture (Eqs. (8)–(9)).
+Gradient-decoupled recalibration refines the forward fusion weights while preventing additional direct gradients from the recalibration branch to the base mixture (Eqs. (8)–(9)).
 
 **Gradient decoupling provides additional recognition gains across all three test sets, mainly through fewer substitution errors.**
 
-On ASRU-CS, gradient decoupling reduces the total number of errors by 100. Mandarin errors decrease by 148, while English errors increase by 48. This difference helps explain the relatively small overall MER reduction on ASRU-CS.
-
-The underlying optimization factors behind these differences require further investigation.
+On ASRU-CS, Mandarin errors decrease by 148, while English errors increase by 48, resulting in a net reduction of 100 errors. This partial offset accounts for the smaller overall MER improvement on ASRU-CS.
