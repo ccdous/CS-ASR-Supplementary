@@ -1,4 +1,4 @@
-# Supplementary Analysis and Validation
+# Supplementary Validation and Analysis
 
 **Layer-wise Soft Language-Group Routing with Gradient-Decoupled Recalibration for Improved Code-Switching ASR**
 
